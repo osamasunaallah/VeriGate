@@ -44,6 +44,7 @@ function Story(){
   const panels = React.useRef([]);
   const fog = React.useRef(null);
   const poster = React.useRef(null);
+  const xpRef = React.useRef(null);   // 01.12.2026: the exploded view of the "Built piece by piece" chapter
   const [buildStep, setBuildStep] = React.useState(0);
   const [howStep, setHowStep] = React.useState(0);
 
@@ -139,7 +140,7 @@ function Story(){
 
       const how = cfg.id === 'how' ? HOW_STEPS[hs] : null;
       window.__vgTarget = {
-        active: r.bottom > 0 && r.top < vh,
+        active: r.bottom > 0 && r.top < vh && !cfg.build,   // 01.12.2026: the exploded view takes the device's place in the build chapter
         key: cfg.id,
         cx: P.cx, cy: P.cy - over + Math.max(0, r.top), size: P.size,
         yaw, pitch, roll, spin: cfg.spin || 0, sway: cfg.sway, floor: cfg.floor || 0,
@@ -165,7 +166,8 @@ function Story(){
           if (bg){ bg.style.opacity = o; bg.style.visibility = v > 0.001 ? 'visible' : 'hidden'; }
           if (fog.current){ fog.current.style.opacity = o; }
         }
-        if (p.__o !== o){ p.__o = o; p.style.opacity = o; p.style.visibility = v > 0.001 ? 'visible' : 'hidden'; }
+        if (p.__o !== o){ p.__o = o; p.style.opacity = o; p.style.visibility = v > 0.001 ? 'visible' : 'hidden';
+          if (s.build && xpRef.current){ xpRef.current.style.opacity = o; xpRef.current.style.visibility = v > 0.001 ? 'visible' : 'hidden'; } }
         const tf = 'translate3d(0,' + y.toFixed(1) + 'px,0)';
         if (p.__tf !== tf){ p.__tf = tf; p.style.transform = tf; }   // write only when it changes
       });
@@ -203,12 +205,13 @@ function Story(){
 
         <div className={side(STORY[1])} ref={P(1)}>
           <h2 className="st-h2">Built <em>piece by piece</em>.</h2>
-          <div className="st-build" aria-live="polite">
-            <span className="st-count">{buildStep + 1} / {BUILD_STEPS.length}</span>
-            <b>{BUILD_STEPS[buildStep].t}</b>
-            <span>{BUILD_STEPS[buildStep].s}</span>
+          {/* 01.12.2026 (Osama): the exploded view from the portfolio replaces the step-by-step build */}
+          <p className="st-xp-note">Front panel, 16×2 LCD, RC522 reader, Arduino Uno R4, 9 V battery and load cell. Click the device to take it apart or put it back.</p>
+        </div>
+        <div className="st-xp" ref={xpRef}>
+          <div className="vg-xp" role="img" aria-label="3D VeriGate device that comes apart into its parts and goes back together: front panel, 16x2 LCD, RC522 RFID reader, Arduino Uno R4, 9 V battery, enclosure, load cell, RFID card and key fob.">
+            <div className="vg-xp-labels" aria-hidden="true"></div>
           </div>
-          <span className="st-bar" aria-hidden="true"><i style={{ transform: 'scaleX(' + ((buildStep + 1) / BUILD_STEPS.length) + ')' }}></i></span>
         </div>
 
         <div className={side(STORY[2])} ref={P(2)}>
