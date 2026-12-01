@@ -1296,6 +1296,7 @@ function Story() {
   const panels = React.useRef([]);
   const fog = React.useRef(null);
   const poster = React.useRef(null);
+  const xpRef = React.useRef(null);
   const [buildStep, setBuildStep] = React.useState(0);
   const [howStep, setHowStep] = React.useState(0);
   React.useEffect(() => {
@@ -1453,7 +1454,7 @@ function Story() {
       }
       const how = cfg.id === 'how' ? HOW_STEPS[hs] : null;
       window.__vgTarget = {
-        active: r.bottom > 0 && r.top < vh,
+        active: r.bottom > 0 && r.top < vh && !cfg.build,
         key: cfg.id,
         cx: P.cx,
         cy: P.cy - over + Math.max(0, r.top),
@@ -1495,6 +1496,10 @@ function Story() {
           p.__o = o;
           p.style.opacity = o;
           p.style.visibility = v > 0.001 ? 'visible' : 'hidden';
+          if (s.build && xpRef.current) {
+            xpRef.current.style.opacity = o;
+            xpRef.current.style.visibility = v > 0.001 ? 'visible' : 'hidden';
+          }
         }
         const tf = 'translate3d(0,' + y.toFixed(1) + 'px,0)';
         if (p.__tf !== tf) {
@@ -1577,18 +1582,18 @@ function Story() {
     ref: P(1)
   }, React.createElement("h2", {
     className: "st-h2"
-  }, "Built ", React.createElement("em", null, "piece by piece"), "."), React.createElement("div", {
-    className: "st-build",
-    "aria-live": "polite"
-  }, React.createElement("span", {
-    className: "st-count"
-  }, buildStep + 1, " / ", BUILD_STEPS.length), React.createElement("b", null, BUILD_STEPS[buildStep].t), React.createElement("span", null, BUILD_STEPS[buildStep].s)), React.createElement("span", {
-    className: "st-bar",
+  }, "Built ", React.createElement("em", null, "piece by piece"), "."), React.createElement("p", {
+    className: "st-xp-note"
+  }, "Front panel, 16\xD72 LCD, RC522 reader, Arduino Uno R4, 9 V battery and load cell. Click the device to take it apart or put it back.")), React.createElement("div", {
+    className: "st-xp",
+    ref: xpRef
+  }, React.createElement("div", {
+    className: "vg-xp",
+    role: "img",
+    "aria-label": "3D VeriGate device that comes apart into its parts and goes back together: front panel, 16x2 LCD, RC522 RFID reader, Arduino Uno R4, 9 V battery, enclosure, load cell, RFID card and key fob."
+  }, React.createElement("div", {
+    className: "vg-xp-labels",
     "aria-hidden": "true"
-  }, React.createElement("i", {
-    style: {
-      transform: 'scaleX(' + (buildStep + 1) / BUILD_STEPS.length + ')'
-    }
   }))), React.createElement("div", {
     className: side(STORY[2]),
     ref: P(2)
