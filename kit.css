@@ -533,3 +533,16 @@ table, td, th, time, .num, [data-count]{ font-variant-numeric: tabular-nums; }
 /* 26.11.2026: the hero device still (Story) until the 3D device is drawn; it fades out when the live device takes over */
 .st-poster{ position: absolute; left: -9999px; top: 0; height: auto; pointer-events: none; user-select: none; transition: opacity .45s ease; }
 .st-poster.off{ opacity: 0; }
+
+/* "Built piece by piece" (01.12.2026, Osama): the exploded view, moved here from the portfolio, stands where the device was */
+.st-xp{ position: absolute; z-index: 2; right: max(20px, calc((100vw - 1280px) / 2)); top: 50%; width: min(56vw, 780px); transform: translateY(-50%); opacity: 0; visibility: hidden; }
+.st-xp-note{ margin: 18px 0 0; max-width: 34ch; color: var(--text-2); font-size: 16px; line-height: 1.6; }
+@media (max-width: 899px){ .st-xp{ left: 50%; right: auto; width: min(calc(100vw - 24px), 46svh); top: 64px; transform: translateX(-50%); } }
+.vg-xp{position:relative;aspect-ratio:16/10;cursor:pointer;will-change:transform}
+.vg-xp canvas{position:absolute;inset:0;display:block;width:100%!important;height:100%!important;opacity:0;transition:opacity .5s var(--ease)}
+.vg-xp.ready canvas{opacity:1}
+.vg-xp-labels{position:absolute;inset:0;pointer-events:none}
+.vg-xp-label{position:absolute;left:0;top:0;display:flex;align-items:center;gap:6px;white-space:nowrap;font:600 12.5px "IBM Plex Mono";color:#0B1220;background:#fff;border:1px solid rgba(11,18,32,.12);padding:5px 9px;border-radius:999px;box-shadow:0 6px 16px -6px rgba(11,18,32,.3);opacity:0;will-change:transform}
+.vg-xp-label i{width:8px;height:8px;border-radius:50%;background:#D2042D}
+.vg-xp-label .ls{display:none}
+@media (max-width:760px){.vg-xp{aspect-ratio:1/1}}@media (max-width:560px){.vg-xp-label{font-size:10px;padding:4px 7px}.vg-xp-label .lf{display:none}.vg-xp-label .ls{display:inline}}
