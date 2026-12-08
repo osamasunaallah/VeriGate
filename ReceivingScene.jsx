@@ -126,7 +126,7 @@ function ReceivingScene({ timeRef }){
       const lcdTex = new THREE.CanvasTexture(lcdCanvas); lcdTex.colorSpace = THREE.SRGBColorSpace;
       let lcdState = '';
       const device = new THREE.Group(); device.position.set(-.62, 1.38, -1.82); scene.add(device);
-      new GLTFLoader().loadAsync('./verigate-device.glb').then((gltf) => {
+      new GLTFLoader().loadAsync('./verigate-device.glb?v=21').then((gltf) => {
         if (!alive) return;
         const model = gltf.scene;
         const bb = new THREE.Box3().setFromObject(model), size = bb.getSize(new V3());
