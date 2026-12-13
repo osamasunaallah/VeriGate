@@ -3,6 +3,7 @@ const NAV_LINKS = [
   { label: 'Product',    href: '#product' },
   { label: 'Process',    href: '#process' },
   { label: 'Inside',     href: '#build' },
+  { label: 'Poster',     href: './poster.html' },   // 13.12.2026: Design Expo poster page
   { label: 'Contact',    href: '#contact' },
 ];
 

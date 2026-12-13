@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VeriGate · Design Expo poster</title>
+<meta name="description" content="VeriGate, an IoT-based receiving device: the Alfaisal Engineering Design Expo poster as an interactive page.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VeriGate · Design Expo poster">
+<meta property="og:description" content="Abstract, objectives, flow, methodology, results and future work of the IoT-based receiving device.">
+<meta property="og:image" content="https://osamasunaallah.github.io/VeriGate/og-device.png">
+<link rel="icon" type="image/png" href="./product-clean.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700,800&display=swap">
+<style>
+:root{
+  --bg:#0A0C16; --panel:#11142A; --panel2:#161A36; --line:rgba(255,255,255,.08);
+  --accent:#7C8AFF; --purple:#A994F5; --purple-2:#C9B8FF; --ink:#ECEEFB; --muted:#A6ABCB;
+  --green:#22C55E; --teal:#38BDD6; --yellow:#E9E37A; --orange:#F4C06A; --blue:#4F8BF5;
+  --gut:max(20px, calc((100vw - 1180px)/2));
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Switzer",system-ui,sans-serif;font-feature-settings:"ss01";-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.bar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px var(--gut);background:rgba(10,12,22,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar a{text-decoration:none;font-weight:600}
+.bar .back{display:inline-flex;align-items:center;gap:10px}
+.bar .back img{width:30px;height:30px;object-fit:contain}
+.bar nav{display:flex;gap:18px;font-size:14px;color:var(--muted);overflow-x:auto}
+.bar nav a{font-weight:500;white-space:nowrap}
+.bar nav a:hover{color:var(--ink)}
+main{padding:0 var(--gut) 80px}
+section{padding:clamp(40px,5vw,64px) 0 0;scroll-margin-top:70px}
+h2{font:700 clamp(28px,3.4vw,40px)/1.05 "Switzer",sans-serif;letter-spacing:-.03em;margin:0 0 16px;color:var(--ink)}
+h2 span{color:var(--accent)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(16px,3vw,48px);align-items:center;min-height:min(640px,calc(100svh - 60px));padding-top:8px}
+.event{color:var(--purple-2);font-size:15px;font-weight:500;margin:0 0 18px;max-width:46ch}
+.hero h1{font:800 clamp(64px,9.5vw,136px)/.9 "Switzer",sans-serif;letter-spacing:-.05em;margin:0;background:linear-gradient(90deg,var(--purple-2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-weight:600;letter-spacing:-.01em;font-size:clamp(20px,2.4vw,28px);margin:14px 0 28px;color:var(--ink)}
+.people{display:grid;gap:4px;color:var(--muted)}
+.people b{color:var(--ink);font-weight:600}
+.code{display:inline-block;margin-top:20px;padding:6px 14px;border-radius:999px;border:1px solid rgba(169,148,245,.45);color:var(--purple-2);font-weight:600;font-size:14px}
+.hero figure{margin:0;position:relative;aspect-ratio:1;display:grid;place-items:center}
+.hero figure::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,rgba(124,138,255,.28),transparent 70%)}
+.vg-big{position:absolute;inset:0}.vg-big canvas{display:block;width:100%!important;height:100%!important;opacity:0;transition:opacity .8s ease}.vg-big.ready canvas{opacity:1}
+
+/* panels */
+.panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid rgba(169,148,245,.22);border-radius:20px;padding:clamp(20px,3vw,36px)}
+.abstract p{margin:0;font-size:clamp(16px,1.6vw,18px);color:#D6D9EE;max-width:72ch}
+
+.obj{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:1180px) and (min-width:761px){.obj{grid-template-columns:1fr 1fr}}
+.obj article{padding:22px;border-radius:16px;background:rgba(169,148,245,.12);border:1px solid rgba(169,148,245,.28)}
+.obj article.gov{background:rgba(233,227,122,.12);border-color:rgba(233,227,122,.4)}
+.obj h3{margin:0 0 6px;font-size:18px;font-weight:700;letter-spacing:-.01em}
+.obj .gov h3{color:var(--yellow)}
+.obj p{margin:0;color:var(--muted);font-size:15px}
+.obj svg{width:28px;height:28px;stroke:var(--purple-2);fill:none;stroke-width:1.6;margin-bottom:10px}
+.obj .gov svg{stroke:var(--yellow)}
+
+/* flow */
+.flow{display:grid;grid-template-columns:auto 1fr 1fr 1fr 1fr;gap:14px;align-items:stretch}
+.stage{border:1.5px dashed rgba(169,148,245,.5);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.stage > h4{margin:0;text-align:center;font-weight:500;font-size:14px;color:var(--muted)}
+.box{background:var(--purple);color:#14112A;border-radius:8px;padding:10px 12px;text-align:center;font-weight:500;font-size:14px;line-height:1.35}
+.box.round{border-radius:999px}
+.box.green{background:var(--green);color:#06210F}
+.box.teal{background:var(--teal);color:#062027}
+.dia{align-self:center;width:118px;height:118px;display:grid;place-items:center;position:relative;font-size:12.5px;text-align:center;color:#14112A;font-weight:500;line-height:1.2}
+.dia::before{content:"";position:absolute;inset:17px;background:var(--purple);transform:rotate(45deg);border-radius:6px}
+.dia span{position:relative;max-width:72px}
+.arr{text-align:center;color:var(--purple-2);font-size:13px;line-height:1}
+.arr::before{content:"↓";display:block;font-size:16px}
+.start{display:flex;flex-direction:column;gap:10px;justify-content:flex-start;width:120px}
+.yes,.no{font-size:12.5px;color:var(--muted);text-align:center}
+.end{display:flex;flex-direction:column;gap:10px}
+.fw{border-color:rgba(56,189,214,.6)}
+
+/* methodology */
+.meth{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.meth ol{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:14px}
+.meth li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;gap:12px;font-size:clamp(16px,1.6vw,19px)}
+.meth li::before{content:counter(s);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(124,138,255,.18);color:var(--accent);font-weight:700;font-size:15px}
+.meth figure{margin:0}
+.meth img{width:100%;border-radius:14px;display:block}
+.meth figcaption{color:var(--muted);font-size:13px;margin-top:8px}
+
+/* results */
+.results{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.results .wide{grid-column:1/-1}
+.chart h3{margin:0 0 4px;font-size:19px;font-weight:700;letter-spacing:-.01em;color:var(--purple-2)}
+.chart p.note{margin:0 0 14px;color:var(--muted);font-size:14px}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.chart text{fill:var(--ink);font-family:"Switzer",sans-serif;font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:14px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
+.big{font-variant-numeric:tabular-nums}
+
+.future ul{margin:0;padding-left:20px;display:grid;gap:10px;color:#D6D9EE}
+.foot{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.foot a{color:var(--accent);text-decoration:none;font-weight:600}
+
+/* subtle entrance */
+.js .chart.rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .chart.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
+
+@media (max-width:980px){
+  .flow{grid-template-columns:1fr 1fr}
+  .start{width:auto;grid-column:1/-1;flex-direction:row;justify-content:center}
+  .start .arr{display:none}
+}
+@media (max-width:760px){
+  .hero,.meth,.results{grid-template-columns:1fr}
+  .hero{min-height:0}.hero figure{width:100%;max-width:520px;margin:0 auto;order:-1}
+  .obj{grid-template-columns:1fr 1fr}
+  .flow{grid-template-columns:1fr}
+  .bar nav{display:none}
+}
+@media (max-width:460px){.obj{grid-template-columns:1fr}}
+
+.chart .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s cubic-bezier(.2,.7,.2,1) forwards}
+.chart .pop{opacity:0;animation:pop .6s ease forwards;animation-delay:.9s}
+.chart .seg{stroke-dasharray:0 100;stroke-dashoffset:var(--o);animation:seg 1s cubic-bezier(.2,.7,.2,1) forwards}
+.chart .bar{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);animation:grow 1s cubic-bezier(.2,.7,.2,1) forwards}
+.chart .d1{animation-delay:.3s}.chart .d2{animation-delay:.5s}.chart .d3{animation-delay:.7s}.chart .d4{animation-delay:.9s}
+.chart .pop.d1{animation-delay:1s}.chart .pop.d2{animation-delay:1.15s}.chart .pop.d3{animation-delay:1.3s}.chart .pop.d4{animation-delay:1.45s}
+.js .chart:not(.in) *{animation-play-state:paused}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes pop{to{opacity:1}}@keyframes grow{to{transform:none}}
+@keyframes seg{to{stroke-dasharray:var(--v) 100}}
+@media (prefers-reduced-motion:reduce){.chart *{animation-duration:.01s!important;animation-delay:0s!important}}
+.postr{text-align:center}.postr img{width:min(100%,520px);height:auto;border-radius:12px;display:block;margin:0 auto;box-shadow:0 20px 60px rgba(124,138,255,.18)}.postr .note{color:var(--muted);font-size:14px;margin:14px 0 0}
+.vg-xp{position:relative;aspect-ratio:16/10;cursor:pointer}
+.vg-xp canvas{position:absolute;inset:0;display:block;width:100%!important;height:100%!important;opacity:0;transition:opacity .5s ease}
+.vg-xp.ready canvas{opacity:1}
+.vg-xp-labels{position:absolute;inset:0;pointer-events:none}
+.vg-xp-label{position:absolute;left:0;top:0;display:flex;align-items:center;gap:6px;white-space:nowrap;font:600 12.5px "Switzer",sans-serif;color:#14112A;background:#ECEEFB;padding:4px 9px;border-radius:999px;opacity:0}
+.vg-xp-label i{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.vg-xp-label .ls{display:none}
+@media (max-width:560px){.vg-xp{aspect-ratio:1/1}.vg-xp-label{font-size:10px}.vg-xp-label .lf{display:none}.vg-xp-label .ls{display:inline}}
+.meth{grid-template-columns:1fr}@media (min-width:761px){.meth ol{grid-template-columns:1fr 1fr;column-gap:32px}}.meth figcaption{text-align:center}
+.tip{position:fixed;z-index:30;pointer-events:none;background:#ECEEFB;color:#14112A;font:600 13px "Switzer",sans-serif;padding:6px 10px;border-radius:8px;opacity:0;transform:translate(-50%,calc(-100% - 12px));transition:opacity .12s}
+.tip.on{opacity:1}
+.chart .hit{cursor:pointer}
+.chart .seg{transition:stroke-width .2s,opacity .2s}
+#pie.focus .seg:not(.act){opacity:.35}
+.chart .bar{transition:opacity .2s}.bars.focus .bar:not(.act){opacity:.35}
+#fishs.focus .cat:not(.act){opacity:.2}#fishs .cat{transition:opacity .25s}
+.legend span{cursor:pointer}
+.panel{padding:clamp(18px,2.4vw,28px)}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add("js");setTimeout(()=>document.querySelectorAll(".rv").forEach(n=>n.classList.add("in")),2500)</script>
+<header class="bar">
+  <a class="back" href="./"><img src="./verigate-logo.png?v=31" alt="" width="30" height="30">VeriGate</a>
+  <nav aria-label="Poster sections">
+    <a href="#abstract">Abstract</a><a href="#objectives">Objectives</a><a href="#flow">Flow</a><a href="#methodology">Methodology</a><a href="#results">Results</a><a href="#future">Future work</a><a href="#poster">Poster</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="rv">
+      <p class="event">Alfaisal Engineering Design Expo &amp; 8th Boeing Engineering Student Competition, College of Engineering and Advanced Computing.</p>
+      <h1>VeriGate</h1>
+      <p class="sub">IoT-based receiving device</p>
+      <div class="people">
+        <div><b>Members:</b> Osama Sunaallah, Amro Zeno, Ahmad Tarbouth</div>
+        <div><b>Supervisor:</b> Dr. Faisal Alotaibi</div>
+      </div>
+    </div>
+    <figure class="rv" id="dev"><div class="vg-big" role="img" aria-label="3D VeriGate RFID terminal: its screen reads READY, then SCANNING, then APPROVED"></div></figure>
+  </section>
+
+  <section id="abstract" class="abstract">
+    <h2>Abstract</h2>
+    <div class="panel rv"><p>This project presents an IoT-based inventory receiving device that improves shipment verification at receiving gates. Traditional receiving processes rely on manual entry of driver details, purchase order numbers, and shipment information, which can cause human errors, missing data, and long waiting times. The proposed system uses an Arduino-based RFID solution connected to a dashboard database to identify drivers, retrieve shipment details, and allow manual verification when needed. The system helps reduce processing time, improve data accuracy, and create a more efficient receiving workflow.</p></div>
+  </section>
+
+  <section id="objectives">
+    <h2>Objectives</h2>
+    <div class="obj">
+      <article class="gov rv"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V10m4 10V10m4 10V10m4 10V10M3 10l9-6 9 6"/></svg><p>Implement the proposed project in the Ministry of Industry for circulation across industries.</p></article>
+      <article class="rv"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg><h3>Reduce Errors</h3><p>Reduce human errors and missing data through automation.</p></article>
+      <article class="rv"><svg viewBox="0 0 24 24"><path d="M3 17h11V7H3zM14 10h4l3 3v4h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg><h3>Faster Receiving</h3><p>Make the receiving process faster and more streamlined.</p></article>
+      <article class="rv"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="10" cy="11" r="2.2"/><path d="M6.5 16c.8-1.6 2-2.3 3.5-2.3s2.7.7 3.5 2.3M15 10h3M15 13h3"/></svg><h3>Automate Driver Identification</h3><p>Automate driver and shipment identification for increased efficiency.</p></article>
+      <article class="rv"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><h3>Shorten Waiting Time</h3><p>Shorten driver waiting time at the receiving dock.</p></article>
+      <article class="rv"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M7 15l4-4 3 3 5-6"/></svg><h3>Improve Data Accuracy</h3><p>Improve data accuracy and tracking throughout the supply chain.</p></article>
+    </div>
+  </section>
+
+  <section id="flow">
+    <h2>Flow Diagram</h2>
+    <div class="panel rv">
+      <div class="flow">
+        <div class="start">
+          <div class="box round">Driver arrives at gate</div>
+          <div class="arr"></div>
+          <div class="box">Driver Scans RFID card</div>
+        </div>
+        <div class="stage">
+          <h4>Pre-processing</h4>
+          <div class="box">System reads the driver and shipment data</div>
+          <div class="arr"></div>
+          <div class="dia"><span>Driver Recognized</span></div>
+          <div class="yes">Yes → Manual Checking</div>
+          <div class="arr">No</div>
+          <div class="box">Manual Review / Reject Shipment</div>
+        </div>
+        <div class="stage">
+          <h4>Manual Checking</h4>
+          <div class="box">Display Details on Dashboard</div>
+          <div class="arr"></div>
+          <div class="box">Physical Checking</div>
+          <div class="arr"></div>
+          <div class="dia"><span>Do Shipment Details Match?</span></div>
+          <div class="yes">Yes → Approve Shipment<br>No → Worker Reviews and Edit Details</div>
+        </div>
+        <div class="stage">
+          <h4>Approve / Reject</h4>
+          <div class="box">Worker Reviews and Edit Details</div>
+          <div class="arr"></div>
+          <div class="box">Update Shipment Record</div>
+          <div class="arr"></div>
+          <div class="box green">Approve Shipment</div>
+        </div>
+        <div class="end">
+          <div class="box">Store in Database</div>
+          <div class="arr"></div>
+          <div class="box round">END</div>
+          <div class="stage fw">
+            <h4>Future Work</h4>
+            <div class="box teal">Check Shipment weight using scale</div>
+            <div class="box teal">Compare measured weight with sample data</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="methodology">
+    <h2>Methodology</h2>
+    <div class="panel meth rv">
+      <ol>
+        <li>Reviewing the current receiving workflow</li>
+        <li>Developing the prototype and connecting it to the dashboard database</li>
+        <li>Conducting a survey with workers and drivers</li>
+        <li>Analyzing responses related to missing data, human errors, and waiting time</li>
+      </ol>
+      <figure><div class="vg-xp" role="img" aria-label="3D VeriGate device that comes apart into its parts and goes back together: front panel, 16x2 LCD, RC522 RFID reader, Arduino Uno R4, 9 V battery, enclosure, load cell, RFID card and key fob."><div class="vg-xp-labels" aria-hidden="true"></div></div><figcaption>Click the device to take it apart or put it back together.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="results">
+    <h2>Results</h2>
+    <div class="results">
+      <div class="panel chart wide rv">
+        <h3>Cause and effect</h3>
+        <p class="note">Causes behind receiving errors and delays, grouped in four categories.</p>
+        <svg id="fishs" viewBox="0 0 900 300" role="img" aria-label="Cause and effect diagram"><line class="draw" pathLength="1" x1="40" y1="150" x2="800" y2="150" stroke="#C9B8FF" stroke-width="3"/>
+<path class="pop" d="M800,120 L850,150 L800,180 Z" fill="#7C8AFF"/>
+<line class="draw d1 cat" data-cat="1" pathLength="1" x1="180" y1="30" x2="330" y2="150" stroke="#A994F5" stroke-width="2"/>
+<text class="pop d1 cat hit" data-cat="1" data-tip="Manpower: click to highlight its causes" x="176" y="20" font-size="15" font-weight="700" fill="#C9B8FF">Manpower</text>
+<g class="pop d1 cat" data-cat="1"><circle cx="230" cy="70" r="4" fill="#ECEEFB"/><text x="220" y="74" font-size="13" text-anchor="end" fill="#D6D9EE">Unavailable Worker</text></g>
+<g class="pop d1 cat" data-cat="1"><circle cx="280" cy="110" r="4" fill="#ECEEFB"/><text x="270" y="114" font-size="13" text-anchor="end" fill="#D6D9EE">Fatigue</text></g>
+<line class="draw d2 cat" data-cat="2" pathLength="1" x1="500" y1="30" x2="650" y2="150" stroke="#A994F5" stroke-width="2"/>
+<text class="pop d2 cat hit" data-cat="2" data-tip="Machine/Technology: click to highlight its causes" x="496" y="20" font-size="15" font-weight="700" fill="#C9B8FF">Machine/Technology</text>
+<g class="pop d2 cat" data-cat="2"><circle cx="550" cy="70" r="4" fill="#ECEEFB"/><text x="540" y="74" font-size="13" text-anchor="end" fill="#D6D9EE">No Automation</text></g>
+<g class="pop d2 cat" data-cat="2"><circle cx="600" cy="110" r="4" fill="#ECEEFB"/><text x="590" y="114" font-size="13" text-anchor="end" fill="#D6D9EE">Disconnected Systems</text></g>
+<line class="draw d3 cat" data-cat="3" pathLength="1" x1="180" y1="270" x2="330" y2="150" stroke="#A994F5" stroke-width="2"/>
+<text class="pop d3 cat hit" data-cat="3" data-tip="Method: click to highlight its causes" x="176" y="292" font-size="15" font-weight="700" fill="#C9B8FF">Method</text>
+<g class="pop d3 cat" data-cat="3"><circle cx="230" cy="230" r="4" fill="#ECEEFB"/><text x="220" y="234" font-size="13" text-anchor="end" fill="#D6D9EE">Repeated Steps</text></g>
+<g class="pop d3 cat" data-cat="3"><circle cx="280" cy="190" r="4" fill="#ECEEFB"/><text x="270" y="194" font-size="13" text-anchor="end" fill="#D6D9EE">Manual Recording</text></g>
+<line class="draw d4 cat" data-cat="4" pathLength="1" x1="500" y1="270" x2="650" y2="150" stroke="#A994F5" stroke-width="2"/>
+<text class="pop d4 cat hit" data-cat="4" data-tip="Materials/Data: click to highlight its causes" x="496" y="292" font-size="15" font-weight="700" fill="#C9B8FF">Materials/Data</text>
+<g class="pop d4 cat" data-cat="4"><circle cx="550" cy="230" r="4" fill="#ECEEFB"/><text x="540" y="234" font-size="13" text-anchor="end" fill="#D6D9EE">Unclear PO Data</text></g>
+<g class="pop d4 cat" data-cat="4"><circle cx="600" cy="190" r="4" fill="#ECEEFB"/><text x="590" y="194" font-size="13" text-anchor="end" fill="#D6D9EE">Incomplete Shipment Details</text></g></svg>
+      </div>
+      <div class="panel chart rv">
+        <h3>Manual entry errors</h3>
+        <p class="note">How often survey respondents see errors from manual entry.</p>
+        <svg id="pie" viewBox="0 0 240 240" style="max-width:300px;margin:auto" role="img" aria-label="Pie chart: Frequent 42%, Sometimes 42%, Rarely 16%"><g transform="rotate(-90 120 120)">
+<circle class="seg hit" data-tip="Frequent: 42% of respondents" data-k="Frequent" cx="120" cy="120" r="50" pathLength="100" stroke="#4F8BF5" stroke-width="100" fill="none" style="--v:42;--o:0"/>
+<circle class="seg hit" data-tip="Sometimes: 42% of respondents" data-k="Sometimes" cx="120" cy="120" r="50" pathLength="100" stroke="#A994F5" stroke-width="100" fill="none" style="--v:42;--o:-42;animation-delay:.35s"/>
+<circle class="seg hit" data-tip="Rarely: 16% of respondents" data-k="Rarely" cx="120" cy="120" r="50" pathLength="100" stroke="#F4C06A" stroke-width="100" fill="none" style="--v:16;--o:-84;animation-delay:.7s"/></g>
+<g class="pop d3" font-weight="700" font-size="15" fill="#14112A" text-anchor="middle"><text x="172" y="128">42%</text><text x="80" y="170">42%</text><text x="88" y="86">16%</text></g></svg>
+        <div class="legend"><span data-k="Frequent"><i style="background:var(--blue)"></i>Frequent <b class="big" data-n="42">42</b>%</span><span data-k="Sometimes"><i style="background:var(--purple)"></i>Sometimes <b class="big" data-n="42">42</b>%</span><span data-k="Rarely"><i style="background:var(--orange)"></i>Rarely <b class="big" data-n="16">16</b>%</span></div>
+      </div>
+      <div class="panel chart rv">
+        <h3>Valuable features</h3>
+        <p class="note">Survey: features respondents found most valuable.</p>
+        <svg class="bars" viewBox="0 0 320 240" role="img" aria-label="Bar chart: faster processing, better accuracy, less manual work"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9B8FF"/><stop offset="1" stop-color="#7C8AFF"/></linearGradient></defs><line x1="40" x2="310" y1="200" y2="200" stroke="rgba(255,255,255,.08)"/><text x="32" y="204" font-size="11" text-anchor="end" fill="#A6ABCB">0</text><line x1="40" x2="310" y1="166" y2="166" stroke="rgba(255,255,255,.08)"/><text x="32" y="170" font-size="11" text-anchor="end" fill="#A6ABCB">20</text><line x1="40" x2="310" y1="132" y2="132" stroke="rgba(255,255,255,.08)"/><text x="32" y="136" font-size="11" text-anchor="end" fill="#A6ABCB">40</text><line x1="40" x2="310" y1="98" y2="98" stroke="rgba(255,255,255,.08)"/><text x="32" y="102" font-size="11" text-anchor="end" fill="#A6ABCB">60</text><line x1="40" x2="310" y1="64" y2="64" stroke="rgba(255,255,255,.08)"/><text x="32" y="68" font-size="11" text-anchor="end" fill="#A6ABCB">80</text><line x1="40" x2="310" y1="30" y2="30" stroke="rgba(255,255,255,.08)"/><text x="32" y="34" font-size="11" text-anchor="end" fill="#A6ABCB">100</text><rect class="bar hit d1" data-tip="Faster processing: about 79 of 100" x="58" y="66" width="56" height="134" rx="5" fill="url(#bg)"/><text x="86" y="220" font-size="11.5" text-anchor="middle" fill="#A6ABCB"><tspan x="86" dy="0">Faster</tspan><tspan x="86" dy="14">processing</tspan></text><rect class="bar hit d2" data-tip="Better accuracy: about 82 of 100" x="146" y="61" width="56" height="139" rx="5" fill="url(#bg)"/><text x="174" y="220" font-size="11.5" text-anchor="middle" fill="#A6ABCB"><tspan x="174" dy="0">Better</tspan><tspan x="174" dy="14">accuracy</tspan></text><rect class="bar hit d3" data-tip="Less manual work: about 93 of 100" x="234" y="42" width="56" height="158" rx="5" fill="url(#bg)"/><text x="262" y="220" font-size="11.5" text-anchor="middle" fill="#A6ABCB"><tspan x="262" dy="0">Less manual</tspan><tspan x="262" dy="14">work</tspan></text></svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="future" class="future">
+    <h2>Future Work</h2>
+    <div class="panel rv">
+      <ul>
+        <li>Integrate a smart weighing scale with the system to compare shipment weight with expected product data</li>
+        <li>Replace physical RFID cards with a phone-based digital ID to reduce card cost, replacement, and maintenance</li>
+        <li>Expand the dashboard with more tracking, reporting, and alert features</li>
+        <li>Simulate the proposed system to estimate its expected benefits on waiting time, accuracy, and workflow efficiency</li>
+        <li>Study the effect of the system on worker performance, driver experience, and overall receiving operations</li>
+      </ul>
+    </div>
+  </section>
+  <section id="poster">
+    <h2>The poster</h2>
+    <div class="panel rv postr"><a href="./expo-poster.webp" target="_blank" rel="noopener"><img src="./expo-poster.webp" alt="VeriGate poster from the Alfaisal Engineering Design Expo" width="1080" height="1920" loading="lazy"></a><p class="note">The original poster shown at the Expo. Click to open it full size.</p></div>
+  </section>
+</main>
+
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<script>
+(function(){
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
+    e.target.querySelectorAll('[data-n]').forEach(n=>{if(reduce)return;const to=+n.dataset.n,t0=performance.now();
+      (function f(now){const k=Math.min(1,(now-t0)/1400);n.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)})
+  }),{threshold:.15});
+  document.querySelectorAll('.rv').forEach(n=>io.observe(n));
+})();
+</script>
+<script>
+(function(){
+  const tip=document.createElement('div');tip.className='tip';document.body.appendChild(tip);
+  const show=(e,txt)=>{tip.textContent=txt;tip.style.left=e.clientX+'px';tip.style.top=e.clientY+'px';tip.classList.add('on')};
+  const hide=()=>tip.classList.remove('on');
+  const pie=document.getElementById('pie'),segs=[...pie.querySelectorAll('.seg')];
+  const focusPie=k=>{pie.classList.toggle('focus',!!k);segs.forEach(s=>{const on=s.dataset.k===k;s.classList.toggle('act',on);s.style.strokeWidth=on?108:''})};
+  segs.forEach(s=>{s.addEventListener('pointermove',e=>{focusPie(s.dataset.k);show(e,s.dataset.tip)});s.addEventListener('pointerleave',()=>{focusPie(null);hide()})});
+  document.querySelectorAll('.legend [data-k]').forEach(l=>{l.addEventListener('pointerenter',()=>focusPie(l.dataset.k));l.addEventListener('pointerleave',()=>focusPie(null))});
+  const bars=document.querySelector('.bars');
+  bars.querySelectorAll('.bar').forEach(b=>{b.addEventListener('pointermove',e=>{bars.classList.add('focus');b.classList.add('act');show(e,b.dataset.tip)});b.addEventListener('pointerleave',()=>{bars.classList.remove('focus');b.classList.remove('act');hide()})});
+  const fish=document.getElementById('fishs');let pinned=null;
+  const focusCat=c=>{fish.classList.toggle('focus',!!c);fish.querySelectorAll('.cat').forEach(n=>n.classList.toggle('act',n.dataset.cat===c))};
+  fish.querySelectorAll('.cat').forEach(n=>{n.style.cursor='pointer';
+    n.addEventListener('pointerenter',()=>focusCat(n.dataset.cat));n.addEventListener('pointerleave',()=>focusCat(pinned));
+    n.addEventListener('click',()=>{pinned=pinned===n.dataset.cat?null:n.dataset.cat;focusCat(pinned)})});
+})();
+</script>
+<script type="module" src="./vg-device.js?v=1"></script>
+<script type="module" src="./explode.js?v=1"></script>
+</body>
+</html>

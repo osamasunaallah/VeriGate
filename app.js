@@ -1037,6 +1037,9 @@ const NAV_LINKS = [{
   label: 'Inside',
   href: '#build'
 }, {
+  label: 'Poster',
+  href: './poster.html'
+}, {
   label: 'Contact',
   href: '#contact'
 }];
