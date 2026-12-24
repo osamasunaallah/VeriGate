@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/webp" href="mark.webp?v=1">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="preload" href="app.js?v=91" as="script">
+<link rel="preload" href="app.js?v=92" as="script">
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap"></noscript>
@@ -75,13 +75,12 @@ h2{font-size:clamp(2.1rem,3.7vw,3.75rem)}
 .wire path{fill:none;stroke:#5c6875;stroke-width:1.25}.wire circle{fill:#12171d}
 .lb li{position:absolute;left:0;top:0;width:max-content;max-width:13.25rem;color:var(--d);opacity:0;text-align:center}
 .lb b{display:block;font-weight:600;font-size:1.0625rem;letter-spacing:-.01em}.lb span{display:block;font-size:.9375rem;line-height:1.35;color:var(--dm);text-wrap:balance}
-:root .p.end{inset:0;width:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:76px var(--pad) 24px;text-shadow:0 1px 2px rgba(3,6,14,.8),0 0 26px rgba(3,6,14,.75)}
-.end::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse 48% 50% at 50% 52%,rgba(3,6,14,.66),rgba(3,6,14,.52) 50%,rgba(3,6,14,0))}
-:root .end h2{font-size:clamp(2.7rem,min(5.8vw,11vh),7rem);letter-spacing:-.05em;line-height:.96}.end h2 span{display:block;white-space:nowrap}
+:root .p.end{inset:0;width:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:76px var(--pad) 24px}
+.end::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse 48% 50% at 50% 52%,rgba(3,6,14,.66),rgba(3,6,14,.52) 50%,rgba(3,6,14,0));transition:opacity .5s ease}.live .end::before{opacity:0}
+:root .end h2{font-size:clamp(2.7rem,min(5.8vw,11vh),7rem);letter-spacing:-.05em;line-height:.96;text-shadow:0 1px 2px rgba(3,6,14,.8),0 0 26px rgba(3,6,14,.75);transition:color .5s ease}.live .end h2{color:transparent;text-shadow:none}.end h2 span{display:block;white-space:nowrap}
 .go{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:clamp(22px,4vh,40px)}.go .btn{margin:0}
-.btn.q{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.72);transition:transform .16s var(--e),border-color .16s ease}
-@media(hover:hover) and (pointer:fine){.btn.q:hover{background:transparent;border-color:#fff}}
-.end .ln{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px;max-width:none;margin-top:14px}.ln a{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-decoration-color:rgba(255,255,255,.5);text-underline-offset:6px;text-decoration-thickness:1px}
+.btn.q{background:rgba(244,247,255,.78)}.end :focus-visible{outline-color:var(--d);box-shadow:0 0 0 4px #fff}
+@media(hover:hover) and (pointer:fine){.btn.q:hover{background:#fff}}
 .veil{position:fixed;inset:0;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .3s ease;z-index:10}.veil.on{opacity:1;transition-duration:.18s}
 #dash{position:absolute;inset:0;transform-origin:0 0;background:#e9edf1;color:var(--d);display:grid;grid-template-columns:clamp(210px,19.5vw,320px) 1fr;grid-template-rows:minmax(0,1fr);visibility:hidden;opacity:0;font-variant-numeric:tabular-nums;color-scheme:light}
 #dash aside{background:#141a22;color:#e6ebf0;padding:26px 14px 26px calc(var(--pad) - 12px);display:flex;flex-direction:column;gap:30px}
@@ -118,7 +117,7 @@ table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.9375rem}th{t
 :root .p{width:auto;right:var(--pad);bottom:var(--low);top:auto;translate:none}
 :root .p p{margin-top:12px;max-width:32rem}
 :root h2{font-size:clamp(1.9rem,8vw,3.4rem)}:root .hero h1{font-size:clamp(3.4rem,19vw,9rem)}:root .btn{margin-top:20px}
-:root .end::before{background:radial-gradient(ellipse 90% 40% at 50% 54%,rgba(3,6,14,.72),rgba(3,6,14,.6) 58%,rgba(3,6,14,0))}:root .go .btn{margin:0;flex:1 1 9rem;padding:0 14px;white-space:nowrap}
+:root .end::before{background:radial-gradient(ellipse 90% 40% at 50% 54%,rgba(3,6,14,.72),rgba(3,6,14,.6) 58%,rgba(3,6,14,0))}:root .end h2{font-size:clamp(3rem,min(16.5vw,9.5vh),7.5rem)}:root .go{gap:10px}:root .go .btn{margin:0;flex:1 1 0;padding:0 clamp(13px,2.9vw,24px);font-size:clamp(.9375rem,2.1vw,1.0625rem);white-space:nowrap}
 :root .weigh dl{margin-top:16px}:root .weigh dl div{padding:7px 0}:root .eq{margin-top:18px;gap:clamp(8px,2.4vw,22px)}:root .eq b{font-size:clamp(1.15rem,5.6vw,2.6rem)}:root .eq i{font-size:clamp(1rem,4.6vw,2.2rem)}
 :root .parts{top:clamp(76px,11svh,120px);bottom:auto}:root .parts p{display:none}
 :root .wire text{display:block}
@@ -137,14 +136,14 @@ table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.9375rem}th{t
 :root .st{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;column-gap:24px}:root .st svg{grid-area:1/2/3/3;height:100%;min-height:44px;margin:0}:root .st b{font-size:clamp(1.8rem,8vw,3rem);margin-top:2px}
 @media(max-height:700px){.x{display:none}:root .weigh>p{font-size:.875rem;margin-top:8px}:root .weigh dl{margin-top:10px}:root .lb b{font-size:.9375rem}:root .lb span{font-size:.8125rem}:root .st,:root #dOk em{display:none}:root .dm{padding-top:68px;gap:10px;grid-template-rows:auto auto auto minmax(0,1fr)}:root .cmp>div{padding:10px 14px}}
 @media(max-height:620px){:root .lb span{display:none}:root .lb li{padding-top:5px;padding-bottom:5px}:root .lb li::before{top:5px}:root .tr{font-size:.8125rem}:root .cmp em{display:none}:root .hero h1{font-size:clamp(3rem,17vw,9rem)}}
-@media(max-width:350px){.eq span{font-size:.75rem!important;white-space:nowrap}.ln{gap:0 16px;font-size:.875rem}:root .cmp em{white-space:nowrap;font-size:.875rem}:root .tx th,:root .tx td{padding-right:5px}:root .n{padding-right:12px!important}}
+@media(max-width:350px){.eq span{font-size:.75rem!important;white-space:nowrap}:root .cmp em{white-space:nowrap;font-size:.875rem}:root .tx th,:root .tx td{padding-right:5px}:root .n{padding-right:12px!important}}
 .still img{height:calc(var(--k)*175%);left:50%;top:37%;translate:-50% -37.14%}
 }
 @media(max-width:799px){body{font-size:1rem}.nav{padding:3px 22px 3px 18px}.nav nav{display:none}.nav .logo{min-height:44px;padding:0;font-size:1.125rem}.rail{right:0;pointer-events:none}.rail a{width:16px;height:18px}.rail a::before{width:4px;height:4px}.rail a[aria-current]::before{height:14px}.eq span{font-size:.8125rem}}
 @media(min-width:540px) and (max-height:540px) and (min-aspect-ratio:13/10){
 .nav{top:6px;padding:2px 4px 2px 12px}.nav a{min-height:36px}.nav nav a{padding:0 11px;font-size:.875rem}.rail a{height:22px}.stage::before{right:24%}
 .p{bottom:22px}.hero{top:54%}.hero h1{font-size:min(9.6vw,24vh)}.hero .say{font-size:1.125rem;margin-top:10px}.p p{margin-top:10px;font-size:.9375rem;line-height:1.4}.btn{min-height:44px;margin-top:14px}
-h2{font-size:clamp(1.5rem,8.6vh,2.4rem)}:root .p.end{padding-top:52px}.x{display:none}.weigh{width:min(23rem,42vw)}.eq{margin-top:12px;gap:10px}.eq b{font-size:1.25rem}.eq i{font-size:1.1rem}.eq span{font-size:.75rem;margin-top:2px;white-space:nowrap}.weigh dl{margin-top:10px;font-size:.9375rem}.weigh dl div{padding:5px 0}
+h2{font-size:clamp(1.5rem,8.6vh,2.4rem)}:root .p.end{padding-top:52px}:root .end h2{font-size:min(7.6vw,17vh)}.x{display:none}.weigh{width:min(23rem,42vw)}.eq{margin-top:12px;gap:10px}.eq b{font-size:1.25rem}.eq i{font-size:1.1rem}.eq span{font-size:.75rem;margin-top:2px;white-space:nowrap}.weigh dl{margin-top:10px;font-size:.9375rem}.weigh dl div{padding:5px 0}
 .parts{top:64px}.lb span{display:none}.lb b{font-size:.9375rem}.go{margin-top:14px}
 #dash{display:block}#dash aside{display:none}.dm{height:100%;padding:56px var(--pad) 14px;grid-template-columns:1.45fr 1fr;grid-template-rows:auto auto minmax(0,1fr);gap:10px 14px}.dh,.tr{grid-column:1/-1}.dh h2{font-size:1.25rem}.tr span{display:none}.tr li{padding-top:24px;font-size:.875rem}.cmp>div{padding:12px 14px}.cmp b{font-size:clamp(2.4rem,17vh,4rem)}#dOk p{font-size:clamp(1rem,2.3vw,1.25rem);line-height:1.15;flex-direction:column;gap:.3em;white-space:normal;text-align:center}.cmp em{font-size:.875rem;line-height:1.25}.low{display:block}.st{display:none}.tx{height:100%;padding:10px 14px}.tx th:nth-child(1),.tx td:nth-child(1),.tx th:nth-child(5),.tx td:nth-child(5){display:none}table{margin-top:2px;font-size:.875rem}th,td{padding-top:4px;padding-bottom:4px}.n{padding-right:14px}}
 :root:not(.js) :is(#gl,.wire,.rail,.veil){display:none}
@@ -197,10 +196,10 @@ h2{font-size:clamp(1.5rem,8.6vh,2.4rem)}:root .p.end{padding-top:52px}.x{display
 <ul class="lb" id="labels"><li data-p="front"><b>Front panel</b><span>Holds the screen and the tap area</span></li><li data-p="lcd"><b>16×2 LCD</b><span>Two lines of status for the person at the gate</span></li><li data-p="reader"><b>RC522 RFID reader</b><span>Reads the card at 13.56 MHz</span></li><li data-p="board"><b>Arduino Uno R4</b><span>Runs the device and connects it to the dashboard database</span></li><li data-p="wires"><b>Wiring</b><span>Links the reader, screen and power to the board</span></li><li data-p="battery"><b>9 V battery</b><span>Backup power</span></li><li data-p="shell"><b>Enclosure</b><span>One closed case for every part</span></li></ul>
 <svg class="wire" aria-hidden="true"></svg>
 <div class="veil"></div>
-<div class="rail" aria-hidden="true"><a href="#top" tabindex="-1"></a><a href="#scan" tabindex="-1"></a><a href="#weight" tabindex="-1"></a><a href="#dash" tabindex="-1"></a><a href="#parts" tabindex="-1"></a><a href="#ready" tabindex="-1"></a><a href="#contact" tabindex="-1"></a></div>
-<section class="p end" id="contact" data-in="11.12 99"><h2>Every dock deserves <span>a VeriGate</span></h2><div class="go"><a class="btn q" href="https://www.linkedin.com/in/osamasunaallah/" target="_blank" rel="noopener">Connect on LinkedIn</a><a class="btn q" href="mailto:osamasunaallah@gmail.com">Send an email</a></div><p class="ln"><a href="poster.html">See the project poster</a><a href="https://osamasunaallah.github.io/Portfolio/">Open the portfolio</a></p></section>
+<div class="rail" aria-hidden="true"><a href="#top" tabindex="-1"></a><a href="#scan" tabindex="-1"></a><a href="#weight" tabindex="-1"></a><a href="#dash" tabindex="-1"></a><a href="#parts" tabindex="-1"></a><a href="#contact" tabindex="-1"></a></div>
+<section class="p end" id="contact" data-in="11.12 99"><h2>Every dock deserves <span>a VeriGate</span></h2><div class="go"><a class="btn q" href="https://www.linkedin.com/in/osamasunaallah/" target="_blank" rel="noopener">Connect on LinkedIn</a><a class="btn q" href="poster.html">See project poster</a></div></section>
 </div>
 </main>
-<script src="app.js?v=91" defer onerror="document.documentElement.classList.remove('js')"></script>
+<script src="app.js?v=92" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>
