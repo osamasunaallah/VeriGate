@@ -1,74 +1,207 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-tone="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<title>VeriGate</title>
-<meta name="description" content="VeriGate, an IoT receiving device: one tap, one verified shipment, one source of truth.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VeriGate, an RFID receiving device</title>
+<meta name="description" content="VeriGate is an RFID receiving device for warehouse gates. It confirms who is at the gate, checks the shipment and writes the record.">
 <meta name="author" content="Osama Sunaallah">
-<meta name="theme-color" content="#050505">
-<meta name="color-scheme" content="dark">
-<script>/* preload the 2 MB intro bird only when the intro will play on arrival (?intro=1 since 26.11.2026) */
-try{if(location.search.indexOf('intro=1')>=0){var l=document.createElement('link');l.rel='preload';l.href='./phoenix-bird.glb?v=40';l.as='fetch';l.type='model/gltf-binary';l.crossOrigin='anonymous';document.head.appendChild(l)}}catch(e){}</script>
-<link rel="preload" href="./verigate-logo.png?v=31" as="image">
-<link rel="preload" href="./hero-device.webp?v=1" as="image" fetchpriority="high">
-<!-- start the 3D downloads at once, in parallel, so the device is there when the page opens -->
-<!-- the import map must come before the module preloads, or "three" cannot be resolved -->
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
-  }
-}
-</script>
-<link rel="modulepreload" href="https://unpkg.com/three@0.160.0/build/three.module.js" crossorigin="anonymous">
-<link rel="modulepreload" href="https://unpkg.com/three@0.160.0/examples/jsm/loaders/GLTFLoader.js" crossorigin="anonymous">
-<link rel="modulepreload" href="https://unpkg.com/three@0.160.0/examples/jsm/utils/BufferGeometryUtils.js" crossorigin="anonymous">
-<link rel="modulepreload" href="https://unpkg.com/three@0.160.0/examples/jsm/environments/RoomEnvironment.js" crossorigin="anonymous">
-<link rel="preload" href="./verigate-device.glb?v=21" as="fetch" crossorigin="anonymous">
-
-<!-- Open Graph / social cards -->
+<meta name="theme-color" content="#0c1015">
+<link rel="canonical" href="https://osamasunaallah.github.io/VeriGate/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="VeriGate">
-<meta property="og:description" content="One tap. One verified shipment. One source of truth.">
-<meta property="og:image" content="https://osamasunaallah.github.io/VeriGate/og-device.png">
+<meta property="og:title" content="VeriGate, an RFID receiving device">
+<meta property="og:description" content="VeriGate is an RFID receiving device for warehouse gates. It confirms who is at the gate, checks the shipment and writes the record.">
+<meta property="og:image" content="https://osamasunaallah.github.io/VeriGate/og-image.jpg?v=5">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta property="og:url" content="https://osamasunaallah.github.io/VeriGate/">
 <meta name="twitter:card" content="summary_large_image">
-
-<!-- 26.11.2026 (Osama: heroes too slow to appear): font stylesheets load in the background so the first paint never waits for them -->
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Familjen+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Familjen+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"></noscript>
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700,800&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700,800&display=swap"></noscript>
-<link rel="stylesheet" href="kit.css?v=75">
-<link rel="icon" type="image/png" href="./product-clean.jpg">
-
-<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin="anonymous"></script>
-
-<!-- Three.js via importmap, exposed as window globals for app.js
-     (app.js is built from src/*.jsx, see README). -->
-
-<script type="module">
-  import * as THREE from 'three';
-  import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-  import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-  window.THREE = THREE;
-  window.GLTFLoader = GLTFLoader;
-  window.RoomEnvironment = RoomEnvironment;
-  window.__threeReady = true;
-  window.dispatchEvent(new Event('threeready'));
-</script>
+<link rel="icon" type="image/webp" href="mark.webp?v=1">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preload" href="app.js?v=81" as="script">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap"></noscript>
+<style>
+:root{--k:1;--x:69%;--bg:#0c1015;--w:#f6f8fa;--m:#c9d0d8;--d:#12171d;--dm:#46505b;--blue:#2459e6;--ok:#35e08a;--e:cubic-bezier(.23,1,.32,1);--pad:clamp(20px,5vw,88px);--u:104vh;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:clamp(100%,.55vw + 8px,125%);background:var(--bg);-webkit-text-size-adjust:100%;scrollbar-color:#4a535e #0c1015}
+body{font:400 1.0625rem/1.5 Switzer,"Helvetica Neue",Arial,sans-serif;color:var(--w);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--blue);color:#fff}
+a{color:inherit}ul,ol{list-style:none}img,svg{display:block}
+:focus-visible{outline:3px solid #7ea2ff;outline-offset:4px;border-radius:6px}
+[data-tone=light] :focus-visible{outline-color:var(--blue)}
+.skip{position:fixed;left:16px;top:-80px;z-index:30;background:#fff;color:var(--d);padding:12px 18px;border-radius:8px}.skip:focus{top:16px}
+.still{position:fixed;inset:0;height:100vh;height:100lvh;overflow:hidden;}.still img{position:absolute;max-width:none;width:auto;height:calc(var(--k)*125%);left:var(--x);top:50%;translate:-69% -50%}
+#gl{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;opacity:0;transition:opacity .5s ease}
+.live #gl{opacity:1}#gl.swap,.live #gl.swap{opacity:0;transition-duration:.15s}
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:28px;padding:18px var(--pad);transition:color .3s ease}
+[data-tone=light] .nav{color:var(--d)}.app .logo{color:#fff}
+.nav a{text-decoration:none;font-weight:500;font-size:.9375rem}
+.logo{display:flex;align-items:center;gap:10px;font-weight:650!important;font-size:1.125rem!important;letter-spacing:-.01em}
+.nav nav{display:flex;gap:4px;margin-left:auto}
+.nav nav a,.all{padding:9px 12px;border-radius:8px;transition:background-color .16s ease}
+.nav nav a[aria-current]{box-shadow:inset 0 -2px 0 currentColor;border-radius:0}
+.all{border:1px solid currentColor;padding:8px 14px}
+@media(hover:hover) and (pointer:fine){.nav nav a:hover,.all:hover{background:rgba(255,255,255,.14)}[data-tone=light] .nav nav a:hover,[data-tone=light] .all:hover{background:rgba(18,23,29,.08)}}
+#story{position:relative;height:calc(11.4*var(--u) + 100vh)}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;--scrim:1}
+.stage::before{content:"";position:absolute;inset:0 36% 0 0;background:linear-gradient(90deg,rgba(9,12,16,.94),rgba(9,12,16,.8) 50%,rgba(9,12,16,0));opacity:var(--scrim);pointer-events:none}
+.stage::after{content:"";position:absolute;inset:0 0 auto;height:130px;background:linear-gradient(180deg,rgba(9,12,16,.84),rgba(9,12,16,.56) 52%,rgba(9,12,16,0));opacity:var(--top,1);pointer-events:none}
+.at{position:absolute;top:calc(var(--s)*var(--u));left:0}
+.p{position:absolute;left:var(--pad);bottom:11vh;width:min(27rem,34vw);will-change:opacity,transform}.js .p:not(.hero){opacity:0;pointer-events:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+h1,h2{font-weight:600;letter-spacing:-.035em;line-height:1;text-wrap:balance}
+h2{font-size:clamp(2.1rem,3.7vw,3.75rem)}
+.p p{margin-top:18px;color:var(--m);max-width:25rem;text-wrap:pretty}
+.hero{bottom:auto;top:50%;width:min(44rem,48vw);translate:0 -50%}
+.hero h1{font-size:clamp(4rem,10vw,12rem);letter-spacing:-.055em;margin-left:-.02em}
+.hero .say{font-size:clamp(1.35rem,2vw,2rem);font-weight:500;letter-spacing:-.02em;color:var(--w);margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:10px;background:#fff;color:var(--d);font-weight:600;text-decoration:none;margin-top:28px;transition:transform .16s var(--e),background-color .16s ease}
+.btn:active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){.btn:hover{background:#dfe6ff}}
+.weigh{width:min(27.5rem,33vw)}
+.eq{display:flex;align-items:flex-start;gap:clamp(10px,1.3vw,20px);margin-top:30px;font-variant-numeric:tabular-nums}
+.eq b{display:block;font-size:clamp(1.4rem,2.1vw,2.2rem);font-weight:600;letter-spacing:-.03em;line-height:1.1;white-space:nowrap}
+.eq span{display:block;font-size:.875rem;color:var(--m);margin-top:6px}
+.eq i{font-style:normal;font-size:clamp(1.3rem,2vw,2rem);line-height:1.25;color:var(--m)}
+.eq .r b{color:var(--ok)}
+.weigh dl{margin-top:26px;font-variant-numeric:tabular-nums}
+.weigh dl div{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid rgba(255,255,255,.2)}
+.weigh dt{color:var(--m)}.weigh dd{font-weight:600;transition:color .2s ease}
+#qExp.hit dd{color:var(--ok)}
+.parts{bottom:auto;top:15vh;width:min(20rem,25vw);color:var(--d)}.parts p{color:var(--dm)}
+.wire{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0}
+.wire path{fill:none;stroke:#5c6875;stroke-width:1.25}.wire circle{fill:#12171d}
+.lb li{position:absolute;left:0;top:0;width:max-content;max-width:13.25rem;color:var(--d);opacity:0;text-align:center}
+.lb b{display:block;font-weight:600;font-size:1.0625rem;letter-spacing:-.01em}.lb span{display:block;font-size:.9375rem;line-height:1.35;color:var(--dm);text-wrap:balance}
+.end{width:min(40rem,46vw)}.end h2{font-size:clamp(2.6rem,5.4vw,5.6rem)}.end h2 span{white-space:nowrap}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.go .btn{margin:0}
+.btn.q{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+@media(hover:hover) and (pointer:fine){.btn.q:hover{background:rgba(255,255,255,.14)}}
+.ln{display:flex;flex-wrap:wrap;gap:4px 24px}.ln a{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-underline-offset:5px;text-decoration-thickness:1px}
+.veil{position:fixed;inset:0;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .3s ease;z-index:10}.veil.on{opacity:1;transition-duration:.18s}
+#dash{position:absolute;inset:0;transform-origin:0 0;background:#e9edf1;color:var(--d);display:grid;grid-template-columns:clamp(210px,19.5vw,320px) 1fr;grid-template-rows:minmax(0,1fr);visibility:hidden;opacity:0;font-variant-numeric:tabular-nums;color-scheme:light}
+#dash aside{background:#141a22;color:#e6ebf0;padding:26px 14px 26px calc(var(--pad) - 12px);display:flex;flex-direction:column;gap:30px}
+.dl{display:flex;align-items:center;gap:10px;font-weight:650;font-size:1.125rem;height:34px;padding-left:12px;margin-top:-2px;visibility:hidden}
+#dash aside li{padding:11px 12px;border-radius:8px;color:#b9c3ce}#dash aside li.on{background:#26303c;color:#fff;font-weight:600}
+#dash small{margin-top:auto;padding-left:12px;font-size:.8125rem;color:#a7b2be}
+.dm{padding:clamp(76px,10vh,96px) clamp(20px,3vw,48px) clamp(16px,3vh,32px);display:grid;grid-template-rows:auto auto minmax(0,1fr) minmax(0,1.05fr);gap:clamp(12px,2vh,20px);min-width:0}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:24px}.dh h2{font-size:clamp(1.5rem,2.2vw,2.2rem);letter-spacing:-.025em}
+.dh p{display:flex;align-items:center;gap:10px;font-weight:600;color:#0c5c37}.dh i{width:10px;height:10px;border-radius:50%;background:#16a35f}
+.cmp{position:relative;display:grid;grid-template-columns:1fr 1.7fr 1fr;background:#fff;border-radius:14px;overflow:hidden}
+.cmp>div{padding:clamp(16px,2.4vh,26px) clamp(16px,2vw,30px);border-left:1px solid #dfe4ea;display:flex;flex-direction:column}
+.cmp>div:first-child{border-left:0}
+.cmp span{font-weight:600;color:var(--dm)}.cmp b{font-size:clamp(3rem,min(7vw,13vh),7rem);line-height:1;font-weight:600;letter-spacing:-.045em;margin-top:auto}.cmp em{font-style:normal;color:var(--dm)}
+#dOk{position:relative}#dOk p{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:.5em;background:#0b7a47;color:#fff;font-size:clamp(1.3rem,2.75vw,2.9rem);font-weight:650;letter-spacing:-.02em;white-space:nowrap;clip-path:inset(0 50%);transition:clip-path .42s var(--e)}
+#dOk.on p{clip-path:inset(0)}
+#dOk svg{width:1.35em;height:1.35em;flex:none}#dOk path{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:44;stroke-dashoffset:44;transition:stroke-dashoffset .34s var(--e) .08s}#dOk.on path{stroke-dashoffset:0}
+.low{display:grid;grid-template-columns:2fr 1fr;gap:inherit;min-height:0}.tx,.st{background:#fff;border-radius:14px;padding:clamp(14px,2vh,20px) clamp(16px,1.7vw,26px);overflow:hidden;min-width:0;display:flex;flex-direction:column}
+.low h3{font-size:1rem;font-weight:600}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.9375rem}th{text-align:left;font-weight:500;color:var(--dm);font-size:.875rem}th,td{padding:clamp(5px,.95vh,9px) 10px 0 0;padding-bottom:clamp(5px,.95vh,9px);border-bottom:1px solid #e4e8ed;white-space:nowrap}
+.n{text-align:right;padding-right:28px}td.ok{color:#0b6b3f;font-weight:600}td.wa{color:#8a4b00;font-weight:600}
+#dNew td{transition:background-color .5s ease}#dNew{visibility:hidden}#dNew.on{visibility:visible}#dNew.on td{background:#e2f5ea}
+.st b{font-size:clamp(2rem,3.4vw,3.4rem);font-weight:600;letter-spacing:-.04em;line-height:1.1;margin-top:6px}.st svg{width:100%;flex:1;min-height:0;margin-top:8px;overflow:visible}
+.ar{fill:#dfe8ff}.li{fill:none;stroke:var(--blue);stroke-width:2.5;vector-effect:non-scaling-stroke}
+.tr{position:relative;display:grid;grid-template-columns:repeat(4,1fr);--k:0}.tr::before,.tr::after{content:"";position:absolute;left:10px;right:calc(25% - 10px);top:9px;height:2px;background:#c3cbd4}.tr::after{background:#0b7a47;transform:scaleX(var(--k));transform-origin:0 0}
+.tr li{position:relative;z-index:1;padding-top:30px;color:#55606c;transition:color .2s ease}
+.tr li::before{content:"";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:#e9edf1;box-shadow:inset 0 0 0 2px #8b96a3;transition:background-color .2s ease,box-shadow .2s ease}
+.tr li.on{color:var(--d)}.tr li.on::before{background:#0b7a47 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5.4 10.4 3 3 6-6.6' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");box-shadow:none}
+.tr b{display:block;font-weight:600}.tr span{display:block;font-size:.875rem;color:var(--dm);opacity:0;transition:opacity .2s ease}.tr li.on span{opacity:1}
+@media(max-width:1180px){.lb li{max-width:9.5rem}.lb b{font-size:1rem}.lb span{font-size:.8125rem}.parts p{font-size:.9375rem}}
+@media(max-width:1100px){.nav nav a[href="poster.html"]{display:none}.nav nav a{padding:9px 8px}}
+.wire text{display:none;fill:#fff;font:600 12px Switzer,Arial,sans-serif;text-anchor:middle}
+@media(max-width:799px) and (max-aspect-ratio:13/10),(max-aspect-ratio:19/20){
+:root{--k:.61;--x:50%;--u:78vh;--u:78lvh;--low:calc(100vh - 100svh + 26px)}
+@supports(height:1lvh){:root{--low:calc(100lvh - 100svh + 26px)}}
+:root .stage{height:100vh;height:100lvh}
+:root .stage::before{inset:34% 0 0;background:linear-gradient(0deg,rgba(9,12,16,.96) 42%,rgba(9,12,16,.8) 68%,rgba(9,12,16,0))}
+:root .p{width:auto;right:var(--pad);bottom:var(--low);top:auto;translate:none}
+:root .p p{margin-top:12px;max-width:32rem}
+:root h2{font-size:clamp(1.9rem,8vw,3.4rem)}:root .hero h1{font-size:clamp(3.4rem,19vw,9rem)}:root .btn{margin-top:20px}
+:root .go .btn{margin:0;flex:1 1 9rem;padding:0 14px;white-space:nowrap}
+:root .weigh dl{margin-top:16px}:root .weigh dl div{padding:7px 0}:root .eq{margin-top:18px;gap:clamp(8px,2.4vw,22px)}:root .eq b{font-size:clamp(1.15rem,5.6vw,2.6rem)}:root .eq i{font-size:clamp(1rem,4.6vw,2.2rem)}
+:root .parts{top:clamp(76px,11svh,120px);bottom:auto}:root .parts p{display:none}
+:root .wire text{display:block}
+:root .lb{position:absolute;left:var(--pad);right:var(--pad);bottom:var(--low);counter-reset:n;display:grid}
+:root .lb li{position:relative;width:auto;max-width:none;text-align:left;padding:clamp(3px,.62svh,8px) 0 clamp(3px,.62svh,8px) 34px;counter-increment:n;border-top:1px solid #d0d7df;line-height:1.3}
+:root .lb li::before{content:counter(n);position:absolute;left:0;top:clamp(5px,.8svh,10px);width:21px;height:21px;border-radius:50%;background:var(--d);color:#fff;font:600 12px/21px Switzer,Arial,sans-serif;text-align:center}
+:root .lb b{font-size:1rem;line-height:1.25}:root .lb span{font-size:.875rem;line-height:1.25}
+:root #dash{display:block}:root #dash aside{display:none}:root.app .logo{color:inherit}
+:root .dm{height:100svh;padding:76px var(--pad) 18px;grid-template-rows:auto auto auto minmax(0,max-content) minmax(84px,1fr);gap:clamp(10px,1.8svh,18px)}
+:root .dh{display:block}:root .dh h2{font-size:clamp(1.6rem,6.6vw,2.6rem)}:root .dh p{margin-top:4px;font-size:.9375rem}
+:root .tr li{font-size:.875rem;line-height:1.25;padding-right:8px}:root .tr span{display:none}:root .tr b{font-weight:500}:root .tr li.on b{font-weight:600}
+:root .cmp{grid-template-columns:1fr 1fr}:root .cmp>div{padding:14px 16px}:root .cmp>div:last-child{border-left:1px solid #dfe4ea;order:1}:root .cmp>#dOk{order:2;grid-column:1/-1;border-left:0;border-top:1px solid #dfe4ea}
+:root .cmp b{margin-top:4px;font-size:clamp(2.6rem,min(13vw,8svh),6rem)}:root #dOk b{font-size:clamp(1.7rem,min(8vw,4.6svh),3.4rem)}:root #dOk p{font-size:clamp(1.35rem,6.2vw,3rem)}
+:root .low{display:contents}:root .tx,:root .st{padding:14px 16px}
+:root .tx th:nth-child(1),:root .tx td:nth-child(1),:root .tx th:nth-child(5),:root .tx td:nth-child(5){display:none}:root .n{padding-right:18px}
+:root .st{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;column-gap:24px}:root .st svg{grid-area:1/2/3/3;height:100%;min-height:44px;margin:0}:root .st b{font-size:clamp(1.8rem,8vw,3rem);margin-top:2px}
+@media(max-height:700px){.x{display:none}:root .weigh>p{font-size:.875rem;margin-top:8px}:root .weigh dl{margin-top:10px}:root .lb b{font-size:.9375rem}:root .lb span{font-size:.8125rem}:root .st,:root #dOk em{display:none}:root .dm{padding-top:68px;gap:10px;grid-template-rows:auto auto auto minmax(0,1fr)}:root .cmp>div{padding:10px 14px}}
+@media(max-height:620px){:root .lb span{display:none}:root .lb li{padding-top:5px;padding-bottom:5px}:root .lb li::before{top:5px}:root .tr{font-size:.8125rem}:root .cmp em{display:none}:root .hero h1{font-size:clamp(3rem,17vw,9rem)}}
+@media(max-width:350px){.eq span{font-size:.75rem!important;white-space:nowrap}.ln{gap:0 16px;font-size:.875rem}:root .cmp em{white-space:nowrap;font-size:.875rem}:root .tx th,:root .tx td{padding-right:5px}:root .n{padding-right:12px!important}}
+.still img{height:calc(var(--k)*175%);left:50%;top:37%;translate:-50% -37.14%}
+}
+@media(max-width:799px){body{font-size:1rem}.nav{gap:8px;padding:12px var(--pad)}.nav nav{display:none}.logo,.all{min-height:44px}.all{margin-left:auto;display:flex;align-items:center}.eq span{font-size:.8125rem}}
+@media(min-width:540px) and (max-height:540px) and (min-aspect-ratio:13/10){
+.nav{padding:8px var(--pad)}.nav nav a,.all{padding:6px 9px;font-size:.875rem}.stage::after{height:76px}.stage::before{right:24%}
+.p{bottom:22px}.hero{top:54%}.hero h1{font-size:min(9.6vw,24vh)}.hero .say{font-size:1.125rem;margin-top:10px}.p p{margin-top:10px;font-size:.9375rem;line-height:1.4}.btn{min-height:44px;margin-top:14px}
+h2,.end h2{font-size:clamp(1.5rem,8.6vh,2.4rem)}.x{display:none}.weigh{width:min(23rem,42vw)}.eq{margin-top:12px;gap:10px}.eq b{font-size:1.25rem}.eq i{font-size:1.1rem}.eq span{font-size:.75rem;margin-top:2px;white-space:nowrap}.weigh dl{margin-top:10px;font-size:.9375rem}.weigh dl div{padding:5px 0}
+.parts{top:64px}.lb span{display:none}.lb b{font-size:.9375rem}.go{margin-top:14px}
+#dash{display:block}#dash aside{display:none}.app .logo{color:inherit}.dm{height:100%;padding:56px var(--pad) 14px;grid-template-columns:1.45fr 1fr;grid-template-rows:auto auto minmax(0,1fr);gap:10px 14px}.dh,.tr{grid-column:1/-1}.dh h2{font-size:1.25rem}.tr span{display:none}.tr li{padding-top:24px;font-size:.875rem}.cmp>div{padding:12px 14px}.cmp b{font-size:clamp(2.4rem,17vh,4rem)}#dOk p{font-size:clamp(1rem,2.3vw,1.25rem);line-height:1.15;flex-direction:column;gap:.3em;white-space:normal;text-align:center}.cmp em{font-size:.875rem;line-height:1.25}.low{display:block}.st{display:none}.tx{height:100%;padding:10px 14px}.tx th:nth-child(1),.tx td:nth-child(1),.tx th:nth-child(5),.tx td:nth-child(5){display:none}table{margin-top:2px;font-size:.875rem}th,td{padding-top:4px;padding-bottom:4px}.n{padding-right:14px}}
+:root:not(.js) :is(#gl,.wire,.at,.veil){display:none}
+:root:not(.js) .nav{position:absolute;color:#fff}
+:root:not(.js) .still{position:absolute;height:100vh}
+:root:not(.js) #story{height:auto}
+:root:not(.js) .stage{position:static;height:auto;overflow:visible}
+:root:not(.js) .stage::before,:root:not(.js) .stage::after{content:none}
+:root:not(.js) .p{position:relative;inset:auto;translate:none;width:auto;min-height:100vh;padding:0 var(--pad) 11vh;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;background:var(--g) no-repeat 69% 50%/cover;--v:linear-gradient(90deg,rgba(9,12,16,.94),rgba(9,12,16,.8) 32%,rgba(9,12,16,0) 64%)}
+:root:not(.js) .p>*{max-width:min(27rem,34vw)}
+:root:not(.js) .hero{justify-content:center;padding-bottom:0;background:var(--v)}:root:not(.js) .hero h1{max-width:none}
+:root:not(.js) .scan{background-image:var(--v),url(scene-scan.webp?v=1)}:root:not(.js) .weigh{background-image:var(--v),url(scene-weight.webp?v=1)}
+:root:not(.js) .parts{background:#e9edf1 url(scene-parts.webp?v=1) no-repeat 100% 60%/auto 94%;justify-content:flex-start;padding-top:15vh}:root:not(.js) .parts>*{max-width:min(20rem,23vw)}
+:root:not(.js) .end{background:#05070c url(scene-phoenix.webp?v=1) no-repeat 69% 50%/cover}:root:not(.js) .end>*{max-width:46vw}
+:root:not(.js) .weigh dl{width:100%}
+:root:not(.js) #dash{position:relative;visibility:visible;opacity:1;height:100vh}
+:root:not(.js) .lb{position:static;background:#e9edf1;padding:8px var(--pad) 9vh;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:22px 32px}
+:root:not(.js) .lb li{position:static;max-width:none;width:auto;opacity:1;text-align:left}:root:not(.js) .lb li::before{content:none}
+@media(max-width:799px) and (max-aspect-ratio:13/10),(max-aspect-ratio:19/20){
+:root:not(.js) .p>*{max-width:34rem}:root:not(.js) .p{min-height:0;padding:64vh var(--pad) 48px;background-position:69% 0;background-size:auto 74vh;--v:linear-gradient(0deg,#0c1015 26vh,rgba(12,16,21,0) 62vh)}
+:root:not(.js) .hero{min-height:100vh;padding:0 var(--pad) 26px;justify-content:flex-end;background:linear-gradient(0deg,#0c1015 30%,rgba(12,16,21,.8) 48%,rgba(12,16,21,0) 66%)}
+:root:not(.js) :is(.scan,.weigh){background-color:#0c1015;background-size:auto,auto 74vh;background-position:0 0,69% 0}:root:not(.js) .parts{padding:84vw var(--pad) 20px;background-size:104vw auto;background-position:50% 36px}:root:not(.js) .parts p{display:block}
+:root:not(.js) .lb li{padding-left:0}
+:root:not(.js) #dash,:root:not(.js) .dm{height:auto}
+}
+</style>
 </head>
 <body>
-  <div class="ambient"></div>
-  <div class="hero-bg" aria-hidden="true"></div>
-  <div id="root"></div>
-
-
-  <script src="app.js?v=67"></script>
-  <script type="module" src="explode.js?v=1"></script>
+<a class="skip" href="#contact">Skip to contact</a>
+<div class="still" aria-hidden="true"><picture><source media="(max-width:799px) and (max-aspect-ratio:13/10),(max-aspect-ratio:19/20)" srcset="hero-phone.webp?v=1"><img src="hero.webp?v=1" alt="" fetchpriority="high"></picture></div>
+<script>!function(d,e){function f(){var a=e.offsetWidth/e.offsetHeight;d.style.setProperty("--k",a<1.6?Math.pow(a/1.6,.4):1);d.style.setProperty("--x",50+19*Math.min(1,Math.max(0,(a-.9)/.4))+"%")}f();addEventListener("resize",f)}(document.documentElement,document.querySelector(".still"))</script>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header class="nav"><a class="logo" href="#top"><img src="mark.webp?v=1" width="34" height="34" alt="">VeriGate</a><nav aria-label="Story"><a href="#scan" data-n="1">Card scan</a><a href="#weight" data-n="2">Weight check</a><a href="#dash" data-n="3">Dashboard</a><a href="#parts" data-n="4">Parts</a><a href="poster.html">Poster</a></nav><a class="all" href="https://osamasunaallah.github.io/Portfolio/">All projects</a></header>
+<main id="story">
+<div class="stage">
+<section class="p hero" id="top" data-in="-1 .36"><h1>VeriGate</h1><p class="say">Verified instantly.</p><p>An RFID receiving device for warehouse gates. It confirms who is at the gate, checks the shipment and writes the record.</p><a class="btn" href="#scan" data-play>See it work</a></section>
+<section class="p scan" id="scan" data-in="1.2 2.86"><h2>One tap opens the transaction</h2><p>Each person carries an RFID card. VeriGate finds the card in the database, and only authorised people can move stock in or out.</p></section>
+<section class="p weigh" id="weight" data-in="3.8 5.34"><h2>The weight gives the quantity</h2><p><span class="x">One item has a known weight, so the scale can tell how many are in the box. </span>Weighing is the next step in the project plan, shown here with demonstration values.</p>
+<div class="eq"><div><b id="qNet">12.00 kg</b><span>Net weight</span></div><i>÷</i><div><b>0.25 kg</b><span>Unit weight</span></div><i>=</i><div class="r"><b id="qPcs">48 pcs</b><span>Estimated quantity</span></div></div>
+<dl><div><dt>Gross weight</dt><dd id="qGross">12.90 kg</dd></div><div><dt>Packaging taken off</dt><dd>0.90 kg</dd></div><div id="qExp" class="hit"><dt>Expected quantity</dt><dd>48 pcs</dd></div></dl></section>
+<p class="vh">The dashboard compares the 48 expected pieces with the 48 measured pieces, shows that the quantity matched, records the receipt and raises the stock from 312 to 360 pieces. These are demonstration values.</p>
+<section id="dash" aria-hidden="true"><aside><b class="dl"><img src="mark.webp?v=1" width="26" height="26" alt="">VeriGate</b><ul><li class="on">Dashboard</li><li>Verify driver and PO</li><li>Inventory</li><li>Charts</li></ul><small>Demonstration data</small></aside>
+<div class="dm"><div class="dh"><h2>Receipt for PO-1584</h2><p><i></i>DRV-0417, access approved</p></div>
+<ol class="tr" id="dTr" style="--k:1"><li class="on"><b>Card read</b><span>DRV-0417</span></li><li class="on"><b>Weight captured</b><span>12.90 kg gross</span></li><li class="on"><b>Quantity matched</b><span>48 of 48 pcs</span></li><li class="on"><b>Stock updated</b><span>312 to 360 pcs</span></li></ol>
+<div class="cmp"><div><span>Expected</span><b id="dExp">48</b><em>pcs on the order</em></div><div id="dOk" class="on"><span>Difference</span><b id="dDif">0</b><em>pcs still to confirm</em><p><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 25.5 20.5 35 38 14"/></svg>QUANTITY MATCHED</p></div><div><span>Measured</span><b id="dMea">48</b><em>pcs by weight</em></div></div>
+<div class="low"><div class="tx"><h3>Transactions</h3><table><thead><tr><th>Receipt</th><th>Order</th><th>Item</th><th class="n">Quantity</th><th>Received by</th><th>Status</th></tr></thead><tbody><tr id="dNew" class="on"><td>RC-0231</td><td>PO-1584</td><td>Item 1</td><td class="n">+48</td><td>DRV-0417</td><td class="ok">Recorded</td></tr><tr><td>RC-0230</td><td>PO-1579</td><td>Item 4</td><td class="n">+120</td><td>DRV-0388</td><td class="ok">Recorded</td></tr><tr><td>RC-0229</td><td>PO-1581</td><td>Item 2</td><td class="n">+36</td><td>DRV-0412</td><td class="ok">Recorded</td></tr><tr><td>RC-0228</td><td>PO-1575</td><td>Item 3</td><td class="n">+64</td><td>DRV-0417</td><td class="wa">In review</td></tr></tbody></table></div>
+<div class="st"><h3>Item 1 on hand</h3><b id="dStock">360</b><svg viewBox="0 0 300 96" preserveAspectRatio="none" aria-hidden="true"><path class="ar" id="dArea" d="M0 44.7V44.7H37.5V44.7H75.0V57.7H112.5V51.2H150.0V64.2H187.5V64.2H225.0V70.7H262.5V18.7H300.0V96H0Z"/><path class="li" id="dLine" d="M0 44.7V44.7H37.5V44.7H75.0V57.7H112.5V51.2H150.0V64.2H187.5V64.2H225.0V70.7H262.5V18.7H300.0"/></svg></div></div>
+</div></section>
+<section class="p parts" id="parts" data-in="7.62 9.12"><h2>Inside VeriGate</h2><p>Six parts sit behind one front panel. Together they read the card, ask the database and show the answer.</p></section>
+<ul class="lb" id="labels"><li data-p="front"><b>Front panel</b><span>Holds the screen and the tap area</span></li><li data-p="lcd"><b>16×2 LCD</b><span>Two lines of status for the person at the gate</span></li><li data-p="reader"><b>RC522 RFID reader</b><span>Reads the card at 13.56 MHz</span></li><li data-p="board"><b>Arduino Uno R4</b><span>Runs the device and connects it to the dashboard database</span></li><li data-p="wires"><b>Wiring</b><span>Links the reader, screen and power to the board</span></li><li data-p="battery"><b>9 V battery</b><span>Backup power</span></li><li data-p="shell"><b>Enclosure</b><span>One closed case for every part</span></li></ul>
+<svg class="wire" aria-hidden="true"></svg>
+<div class="veil"></div>
+<section class="p end" id="contact" data-in="10.86 99"><h2>Every dock deserves <span>a VeriGate</span></h2><div class="go"><a class="btn" href="https://www.linkedin.com/in/osamasunaallah/" target="_blank" rel="noopener">Connect on LinkedIn</a><a class="btn q" href="mailto:osamasunaallah@gmail.com">Send an email</a></div><p class="ln"><a href="poster.html">See the project poster</a><a href="https://osamasunaallah.github.io/Portfolio/">Open the portfolio</a></p></section>
+</div>
+<i class="at" data-at="top" style="--s:0"></i><i class="at" data-at="scan" style="--s:2.62"></i><i class="at" data-at="weight" style="--s:5.06"></i><i class="at" data-at="dash" style="--s:6.78"></i><i class="at" data-at="parts" style="--s:8.72"></i><i class="at" data-at="contact" style="--s:11.4"></i>
+</main>
+<script src="app.js?v=81" defer></script>
 </body>
 </html>
